@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="no">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#8B7355" />
+    <title>Timeglass</title>
+  </head>
+  <body>
+    <div id="app">
+      <!-- Start Screen -->
+      <div id="startScreen" class="screen">
+        <div class="start-container">
+          <div class="start-header">
+            <h1>Timeglass</h1>
+            <div class="start-hourglass">
+              <svg width="100" height="130" viewBox="0 0 120 160">
+                <defs>
+                  <linearGradient id="frameGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#D4AF37;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#FFD700;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#B8860B;stop-opacity:1" />
+                  </linearGradient>
+                  <linearGradient id="sandGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#DEB887;stop-opacity:1" />
+                    <stop offset="50%" style="stop-color:#F4A460;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#CD853F;stop-opacity:1" />
+                  </linearGradient>
+                </defs>
+                <path d="M30 10 L90 10 L90 40 L60 60 L90 80 L90 150 L30 150 L30 80 L60 60 L30 40 Z"
+                      fill="url(#frameGradient)" stroke="#8B7355" stroke-width="2"/>
+                <path d="M32 12 L88 12 L88 38 L60 58 L88 78 L88 148 L32 148 L32 78 L60 58 L32 38 Z"
+                      fill="url(#sandGradient)"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="time-selection">
+            <h2>Velg varighet</h2>
+            <div class="quick-buttons">
+              <button class="time-btn" data-time="60">1 minutt</button>
+              <button class="time-btn" data-time="120">2 minutter</button>
+              <button class="time-btn" data-time="300">5 minutter</button>
+            </div>
+
+            <div class="custom-time">
+              <div class="custom-inputs">
+                <div class="input-group">
+                  <label for="minutes">Min</label>
+                  <input type="number" id="minutes" min="0" max="99" value="1">
+                </div>
+                <div class="input-group">
+                  <label for="seconds">Sek</label>
+                  <input type="number" id="seconds" min="0" max="59" value="0">
+                </div>
+              </div>
+              <button id="set-custom">Bruk egendefinert</button>
+            </div>
+          </div>
+
+          <div class="start-actions">
+            <button id="startTimerBtn" class="start-timer-btn">Start</button>
+          </div>
+        </div>
+
+        <div class="version-info">
+          <span id="versionBtn" style="cursor: pointer;">v0.4.0</span>
+        </div>
+      </div>
+
+      <!-- Timer Screen -->
+      <div id="timerScreen" class="screen hidden">
+        <div class="timer-container">
+          <div class="timer-header">
+            <div class="timer-display">
+              <span id="timeRemaining">--:--</span>
+            </div>
+          </div>
+
+          <!--
+            Hele timeglasset (glass, treverk og sand) tegnes på én canvas.
+            Ved snuing roteres #hourglass med CSS; se CLAUDE.md «Slik modellerer koden dette».
+          -->
+          <div id="hourglassStage" class="hourglass-stage">
+            <div class="hourglass-glow"></div>
+            <div id="hourglass" class="hourglass" title="Trykk for å snu">
+              <canvas id="sandCanvas"></canvas>
+            </div>
+          </div>
+
+          <div class="controls">
+            <button id="backBtn" class="control-btn back-btn">← Tilbake</button>
+            <button id="flipBtn" class="control-btn flip-btn" disabled>
+              <span class="flip-icon">⟲</span>
+              Snu
+            </button>
+            <button id="layBtn" class="control-btn lay-btn" disabled>Legg ned</button>
+          </div>
+
+          <div id="completionMessage" class="completion-message hidden">
+            <div class="completion-content">
+              <div class="completion-icon">🔔</div>
+              <h2>Tiden er ute!</h2>
+              <div class="completion-actions">
+                <button id="flipAgainBtn" class="restart-btn">Snu og start igjen</button>
+                <button id="newTimeBtn" class="secondary-btn">Velg ny tid</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>
